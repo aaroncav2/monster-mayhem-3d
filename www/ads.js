@@ -3,8 +3,8 @@
   'use strict';
 
   const DEFAULT_CONFIG = {
-    environment: 'testing',
-    isTesting: true,
+    environment: 'production',
+    isTesting: false,
     bannerEnabled: false,
     interstitialPacing: {
       skipFirstTransition: true,
@@ -12,8 +12,8 @@
       minCooldownSeconds: 180
     },
     android: {
-      appId: 'ca-app-pub-3940256099942544~3347511713',
-      interstitialId: 'ca-app-pub-3940256099942544/1033173712'
+      appId: 'ca-app-pub-3803404376404349~1199543663',
+      interstitialId: 'ca-app-pub-3803404376404349/3717895793'
     }
   };
 
