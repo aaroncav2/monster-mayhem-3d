@@ -20,7 +20,12 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:"Treb
 canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:1}
 canvas#cv{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:2}
 #safe{position:fixed;left:0;top:0;width:0;height:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);visibility:hidden}
-.scr{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:radial-gradient(ellipse at 50% 35%,rgba(50,12,85,.92),rgba(0,0,0,.97));text-align:center;z-index:10;touch-action:pan-y}
+.scr{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:safe center;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:radial-gradient(ellipse at 50% 35%,rgba(50,12,85,.92),rgba(0,0,0,.97));text-align:center;z-index:10;touch-action:pan-y}
+#how{justify-content:space-between;overflow:hidden}
+#how .how-head{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;max-width:560px;flex:0 0 auto;margin-bottom:6px}
+#how .how-head h2{margin:0;text-align:left;font-size:clamp(16px,4.2vw,26px)}
+#how .how-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;width:100%;max-width:560px;font-size:clamp(13px,2.2vh,16px);line-height:1.48;text-align:left;padding:6px 6px 12px;touch-action:pan-y}
+#how .how-foot{flex:0 0 auto;width:100%;max-width:560px;padding-top:8px}
 .scr.on{display:flex}
 h1{margin:0;font-size:clamp(30px,9vh,64px);letter-spacing:2px;font-weight:900;background:linear-gradient(#fff36b,#ff7a1a 55%,#e8206a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #300) drop-shadow(0 0 16px rgba(255,90,40,.65))}
 h2{margin:0 0 6px;font-size:clamp(18px,5.5vh,32px);font-weight:900;color:#ffe46b;text-shadow:0 2px 0 #300,0 0 12px rgba(255,120,40,.6)}
@@ -91,19 +96,22 @@ h2{margin:0 0 6px;font-size:clamp(18px,5.5vh,32px);font-weight:900;color:#ffe46b
 </div>
 
 <div class="scr" id="how">
-  <h2>HOW TO PLAY (360° 3D ARENA)</h2>
-  <div style="max-width:560px;font-size:clamp(12px,3.4vh,16px);line-height:1.5;text-align:left">
-  🎥 <b>Aim-Steered 360° 3D Camera:</b> Shoot or aim left, right, up, or down to smoothly pan the 3D view in that direction and track monsters attacking from every angle and distance!<br>
-  🕹️ <b>Left Joystick + Right 🔥 FIRE:</b> Use the <b>Left Joystick</b> (or <code>WASD</code>/Arrows) to aim your crosshair and steer the 3D camera in all 4 directions, and hold <b>🔥 FIRE</b> (or <code>F</code>/<code>Enter</code>) to blast!<br>
-  🔫 <b>All 12 fun blasters</b> are on screen at once—each with its own recoil kick, spread, and firing feel!<br>
-  🎯 <b>Weak Spots &amp; Active Reload:</b> Aim for glowing weak-spot bullseyes for <b>2.2× CRIT</b> damage, and tap <b>RELOAD</b> in the golden sweet-spot for an instant <b>PERFECT RELOAD</b> damage boost!<br>
-  🛡️ <b>Cover &amp; Dodge:</b> Hold <b>COVER</b> (or <code>Space</code>) when a monster flashes <b>⚠ COVER!</b> to duck behind cover, dodge the hit (+150), and reload 2× faster!<br>
-  🤖 <b>AI Partner &amp; AI Rival:</b> Play solo, team up with an autonomous <b>AI Partner</b> bot that covers your flank, or race head-to-head against an <b>AI Rival</b> for the highest score!<br>
-  📱 Play freely in <b>Portrait or Landscape</b> mode—rotate anytime!<br>
-  ⭐ Blast flying <b>3D power-up crates</b> for 2X Score, Infinite Rapid Fire, or a Mega Blast.<br>
+  <div class="how-head">
+    <h2>HOW TO PLAY (360° 3D)</h2>
+    <button class="btn alt sm" id="bHowClose" aria-label="Close">✕ CLOSE</button>
+  </div>
+  <div class="how-body">
+  🎥 <b>Aim-Steered 360° 3D Camera:</b> Shoot or aim left, right, up, or down to smoothly pan the 3D view in that direction and track monsters attacking from every angle and distance!<br><br>
+  🕹️ <b>Left Joystick + Right 🔥 FIRE:</b> Use the <b>Left Joystick</b> (or <code>WASD</code>/Arrows) to aim your crosshair and steer the 3D camera in all 4 directions, and hold <b>🔥 FIRE</b> (or <code>F</code>/<code>Enter</code>) to blast!<br><br>
+  🔫 <b>All 12 fun blasters</b> are on screen at once—each with its own recoil kick, spread, and firing feel!<br><br>
+  🎯 <b>Weak Spots &amp; Active Reload:</b> Aim for glowing weak-spot bullseyes for <b>2.2× CRIT</b> damage, and tap <b>RELOAD</b> in the golden sweet-spot for an instant <b>PERFECT RELOAD</b> damage boost!<br><br>
+  🛡️ <b>Cover &amp; Dodge:</b> Hold <b>COVER</b> (or <code>Space</code>) when a monster flashes <b>⚠ COVER!</b> to duck behind cover, dodge the hit (+150), and reload 2× faster!<br><br>
+  🤖 <b>AI Partner &amp; AI Rival:</b> Play solo, team up with an autonomous <b>AI Partner</b> bot that covers your flank, or race head-to-head against an <b>AI Rival</b> for the highest score!<br><br>
+  📱 Play freely in <b>Portrait or Landscape</b> mode—rotate anytime!<br><br>
+  ⭐ Blast flying <b>3D power-up crates</b> for 2X Score, Infinite Rapid Fire, or a Mega Blast.<br><br>
   ⏱ Each level runs randomly between 2:30 and 3:30 minutes with bosses, hordes, and dynamic weather. Rack up the highest score!
   </div>
-  <button class="btn" id="bHowBack" style="margin-top:12px">GOT IT</button>
+  <div class="how-foot"><button class="btn" id="bHowBack" style="width:100%;max-width:280px">GOT IT</button></div>
 </div>
 
 <div class="scr" id="sel">
@@ -3411,7 +3419,7 @@ $('#mSolo').onclick=()=>setMode('solo');$('#mCoop').onclick=()=>setMode('coop');
 function setDiff(d){diffMode=d;const e=$('#dEasy'),h=$('#dHard');if(e)e.classList.toggle('alt',d!=='easy');if(h)h.classList.toggle('alt',d!=='hard');AU.init();AU.play('swap');vib(12)}
 $('#dEasy').onclick=()=>setDiff('easy');$('#dHard').onclick=()=>setDiff('hard');
 $('#bPlay').onclick=()=>{AU.init();AU.resume();try{if(matchMedia('(pointer:coarse)').matches&&document.documentElement.requestFullscreen){document.documentElement.requestFullscreen().catch(()=>{})}}catch(e){}buildSelect();show('sel');AU.play('swap')};
-$('#bHow').onclick=()=>show('how');$('#bHowBack').onclick=()=>show('title');
+$('#bHow').onclick=()=>show('how');$('#bHowBack').onclick=()=>show('title');$('#bHowClose').onclick=()=>show('title');document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#how').classList.contains('on'))show('title')});
 $('#bSnd').onclick=()=>{AU.init();AU.mute(!AU.muted);$('#bSnd').textContent=AU.muted?'🔇 SOUND OFF':'🔊 SOUND ON'};
 $('#bSelBack').onclick=()=>show('title');$('#bBriefBack').onclick=()=>{buildSelect();show('sel')};
 $('#bStart').onclick=()=>{AU.play('swap');startLevel(selLv,selGun)};
