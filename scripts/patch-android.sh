@@ -24,9 +24,9 @@ fi
 
 APP_GRADLE="android/app/build.gradle"
 if [ -f "$APP_GRADLE" ]; then
-  sed -i -E 's/versionCode\s+[0-9]+/versionCode 1/' "$APP_GRADLE"
-  sed -i -E 's/versionName\s+"[^"]+"/versionName "1.0.0"/' "$APP_GRADLE"
-  echo "[A] Set versionCode 1, versionName 1.0.0 in android/app/build.gradle"
+  sed -i -E 's/versionCode\s+[0-9]+/versionCode 2/' "$APP_GRADLE"
+  sed -i -E 's/versionName\s+"[^"]+"/versionName "2.0.0"/' "$APP_GRADLE"
+  echo "[A] Set versionCode 2, versionName 2.0.0 in android/app/build.gradle"
 fi
 
 # ------------------------------------------------------------------------------
