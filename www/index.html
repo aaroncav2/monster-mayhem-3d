@@ -3138,9 +3138,19 @@ const ps=cl(Math.min(VH*(isPort?.065:.11),VW*.11),34,46);
 btns.push({x:VW-SAFE.r-8-ps,y:8+SAFE.t,w:ps,h:ps,k:'pause',fn:()=>setPause(true)});
 btns.push({x:VW-SAFE.r-14-ps*2,y:8+SAFE.t,w:ps,h:ps,k:'mute',fn:()=>{AU.mute(!AU.muted)}});
 // Compute Top-Center Crisp HD Live 3D Rear-View Mirror rectangle
-const mw=Math.round(cl(VW*(isPort?0.44:0.30),164,296));
-const mh=Math.round(cl(VH*(isPort?0.105:0.165),68,108));
-T3.mirrorRect={x:Math.round(VW/2-mw/2),y:Math.round(8+SAFE.t),w:mw,h:mh};}
+if(isPort){
+  const radR=cl(Math.min(VW,VH)*0.10,40,60);
+  const availL=10+SAFE.l,availR=VW-SAFE.r-radR*2-22;
+  const mw=Math.round(cl(availR-availL-4,150,248));
+  const mh=Math.round(cl(VH*0.095,62,86));
+  const mx=Math.round(availL+Math.max(0,(availR-availL-mw)/2));
+  const my=Math.round(SAFE.t+(gameMode==='solo'?68:84));
+  T3.mirrorRect={x:mx,y:my,w:mw,h:mh};
+}else{
+  const mw=Math.round(cl(VW*0.28,164,280));
+  const mh=Math.round(cl(VH*0.165,68,108));
+  T3.mirrorRect={x:Math.round(VW/2-mw/2),y:Math.round(8+SAFE.t),w:mw,h:mh};
+}}
 function drawVehicleHUD(c){
   const ride=getRide(G.i);if(!ride||ride.id==='turret')return;
   const roll=G.rideRoll||0,bob=Math.sin(G.t*(ride.id==='jeep'?13.5:3.5))*(ride.id==='jeep'?3:5);
@@ -3189,7 +3199,7 @@ function drawVehicleHUD(c){
   }
   c.restore();
 }
-function drawHUD(c){const lv=G.lv,isPort=VH>VW,fs=cl(Math.min(VW*(isPort?.055:.04),VH*.068),14,28),L=12+SAFE.l,T=SAFE.t;
+function drawHUD(c){const lv=G.lv,isPort=VH>VW,fs=cl(Math.min(VW*(isPort?.048:.04),VH*.068),14,isPort?21:28),L=12+SAFE.l,T=SAFE.t;
 if(gameMode==='vs'){
   txt(c,'YOU '+G.p1Score.toLocaleString(),L,fs+6+T,fs*.95,'#00f5ff','left');
   txt(c,'🤖 AI '+G.p2Score.toLocaleString(),L,fs*2.05+8+T,fs*.95,'#ff2bd6','left');
@@ -3202,7 +3212,7 @@ if(gameMode==='vs'){
 // Player Power / Energy Level Bar (Top-Left below score)
 const enPct=cl((G.energy||0)/(G.maxEnergy||100),0,1);
 const enCol=enPct>=0.8?'#39ff14':(enPct>=0.35?'#ffd000':'#ff2a55');
-const ebW=cl(VW*(isPort?0.27:0.16),96,164),ebH=12,ebY=(gameMode==='solo'?fs*1.55:fs*2.35)+10+T;
+const ebW=cl(VW*(isPort?0.36:0.16),112,168),ebH=11,ebY=(gameMode==='solo'?fs*1.45:fs*2.25)+8+T;
 c.save();
 rrect(c,L,ebY,ebW,ebH,6);c.fillStyle='rgba(8,14,32,0.78)';c.fill();
 if(enPct>0){rrect(c,L+1,ebY+1,(ebW-2)*enPct,ebH-2,5);c.fillStyle=enCol;c.shadowColor=enCol;c.shadowBlur=10;c.fill();c.shadowBlur=0;}
@@ -3211,7 +3221,7 @@ const enLbl=enPct>=0.8?'⚡ PWR '+Math.round(enPct*100)+'% (+20% DMG)':(enPct<0.
 txt(c,enLbl,L,ebY+ebH+13,Math.max(10,fs*.46),enCol,'left');
 c.restore();
 
-let py=ebY+ebH+30;
+let py=isPort?(T3.mirrorRect?T3.mirrorRect.y+T3.mirrorRect.h+58:ebY+ebH+30):(ebY+ebH+30);
 if(G.combo>=2){txt(c,G.combo+' COMBO  x'+mult(),L,py,fs*.64,'#ff9a3c','left');c.fillStyle='rgba(255,255,255,.25)';c.fillRect(L,py+5,96,4);c.fillStyle='#ff9a3c';c.fillRect(L,py+5,96*Math.max(0,G.ct/3.2),4);py+=fs*.9+6;}
 if(G.dbl>0){txt(c,'2X SCORE '+Math.ceil(G.dbl)+'s',L,py,fs*.58,'#ffd000','left');py+=fs*.72}
 if(G.rapid>0){txt(c,'RAPID FIRE '+Math.ceil(G.rapid)+'s',L,py,fs*.58,'#00e5ff','left');py+=fs*.72}
