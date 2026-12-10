@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monster Mayhem 3D — 360° Horror Arcade Shooter</title>
+  <style>
+    :root {
+      --bg: #080416;
+      --card: #140b2d;
+      --accent: #ff4fd8;
+      --cyan: #38f9ff;
+      --text: #f3ecff;
+      --muted: #b6a6d9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #211047 0%, var(--bg) 65%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 48px 20px 72px; }
+    header { text-align: center; margin-bottom: 40px; }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 79, 216, 0.16);
+      border: 1px solid rgba(255, 79, 216, 0.5);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      margin: 16px 0 12px;
+      letter-spacing: -0.02em;
+    }
+    .lead { color: var(--muted); font-size: 1.12rem; max-width: 640px; margin: 0 auto; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin: 36px 0;
+    }
+    .card {
+      background: rgba(20, 11, 45, 0.85);
+      border: 1px solid rgba(56, 249, 255, 0.22);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+      color: var(--cyan);
+    }
+    .card p { margin: 0; color: var(--muted); font-size: 0.96rem; }
+    footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="badge">Android 3D Arcade Shooter</span>
+      <h1>Monster Mayhem 3D</h1>
+      <p class="lead">
+        Spin 360° through 20 haunted monster worlds, pilot 9 wild rides, unleash spread blasters and tactical nukes, and face down giant walking horror bosses.
+      </p>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2>20 Haunted 3D Worlds</h2>
+        <p>Battle through Graveyard Haunt, Vampire Crypt, Haunted Carnival, Ghost Galleon, Cursed Forest, and 15 more illustrated 360° arenas.</p>
+      </div>
+      <div class="card">
+        <h2>9 Rides &amp; Movement Modes</h2>
+        <p>Foot patrols, safari jeeps, swamp boats, ghost ships, roller coasters, hovercrafts, sky gliders, jetpacks, and 360° turrets keep every level fresh.</p>
+      </div>
+      <div class="card">
+        <h2>Giant Walking Bosses</h2>
+        <p>Trigger boss showdowns in the final two minutes or shatter 6 spinning Boss-Summon Medallions early for intense knockback combat.</p>
+      </div>
+      <div class="card">
+        <h2>Tactical HUD &amp; Arsenal</h2>
+        <p>Dual-thumb virtual joystick + fire trigger, live 3D rear-view mirror with 180° quick-turn, 360° radar, spread blasters, tactical nukes, Easy/Hard modes, and AI Partner or Rival.</p>
+      </div>
+    </section>
+
+    <footer>
+      <div>&copy; 2026 Aaron Cavanaugh &middot; Support: <a href="mailto:aaroncavanaugh2@outlook.com">aaroncavanaugh2@outlook.com</a></div>
+      <div><a href="privacy-policy.html">Privacy Policy</a></div>
+    </footer>
+  </div>
+</body>
+</html>

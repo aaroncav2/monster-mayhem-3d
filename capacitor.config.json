@@ -1,0 +1,10 @@
+{
+  "appId": "com.aaroncavanaugh.monstermayhem3d",
+  "appName": "Monster Mayhem 3D",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "backgroundColor": "#080416",
+    "allowMixedContent": false
+  }
+}

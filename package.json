@@ -1,0 +1,16 @@
+{
+  "name": "monster-mayhem-3d",
+  "version": "1.0.0",
+  "description": "Monster Mayhem 3D \u2014 360-degree 3D horror arcade shooter across 20 haunted monster worlds",
+  "private": true,
+  "scripts": {
+    "sync": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor-community/admob": "^6.0.0",
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2",
+    "three": "0.128.0"
+  }
+}
